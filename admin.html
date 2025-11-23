@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Lootne Ka Area </title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="site-header">
+		<h1>Admin Area</h1>
+		<div class="header-actions">
+			<nav><a href="index.html">Shop</a></nav>
+			<button id="cart-toggle" class="btn ghost">Cart (<span id="cart-count">0</span>)</button>
+		</div>
+	</header>
+
+	<main>
+		<section id="admin-panel" class="admin-panel">
+			<aside class="admin-sidebar card">
+				<div class="sidebar-head">
+					<h2>Admin Controls</h2>
+					<p class="muted">Quick actions & product tools</p>
+				</div>
+				<div class="sidebar-actions">
+					<button id="bulk-add-40" class="btn primary">Add 40 Sample Products</button>
+					<button id="admin-logout" class="btn ghost">Logout</button>
+					<label class="small-check"><input type="checkbox" id="replace-existing"> Replace existing products</label>
+					<hr>
+					<a href="index.html" class="btn ghost">View Shop</a>
+				</div>
+				<div class="sidebar-help muted">
+					Tip: Use the form to add single products. Use bulk-add for testing and demos.
+				</div>
+			</aside>
+
+			<section class="admin-main">
+				<form id="add-product-form" class="card form-card">
+					<div class="form-header"><h2>Add Product</h2><p class="muted">Add new items to your store</p></div>
+					<label class="field">Product Name
+						<input type="text" id="p-name" required placeholder="e.g. Comfortable Sneakers">
+					</label>
+					<div class="two-cols">
+						<label class="field">Price (USD)
+							<input type="number" id="p-price" step="0.01" required placeholder="19.99">
+						</label>
+						<label class="field">Image URL
+							<input type="text" id="p-image" placeholder="https://... or relative path">
+						</label>
+					</div>
+					<label class="field">Description
+						<textarea id="p-desc" rows="3" placeholder="Short product description"></textarea>
+					</label>
+					<div class="form-actions">
+						<button type="submit" class="btn primary">Add Product</button>
+						<button type="button" id="preview-sample" class="btn ghost">Preview Sample</button>
+					</div>
+				</form>
+
+				<section id="admin-product-list" class="grid admin-list"></section>
+			</section>
+		</section>
+	</main>
+
+	<script src="app.js"></script>
+</body>
+</html>
+
